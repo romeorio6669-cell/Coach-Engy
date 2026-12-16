@@ -30,14 +30,20 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
     try {
       const response = await fetch('/api/admin/login', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Requested-With': 'CoachEngyAdmin',
+        },
         body: JSON.stringify({
           username: username.trim(),
           password: password.trim(),
         }),
       });
 
-      const data = await response.json().catch(() => ({}));
+      const contentType = response.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+      const data = isJson ? await response.json().catch(() => ({})) : {};
 
       if (response.ok && data?.authenticated && typeof data?.token === 'string') {
         setUsername('');
@@ -50,11 +56,17 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
             ? 'تم تجاوز الحد المسموح لمحاولات الدخول. يرجى المحاولة لاحقاً.'
             : 'Too many login attempts. Please try again later.'
         );
-      } else {
+      } else if (response.status === 401 || response.status === 400) {
         setErrorMessage(
           isRTL
             ? 'اسم المستخدم أو كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى.'
             : 'Incorrect username or password. Please try again.'
+        );
+      } else {
+        setErrorMessage(
+          isRTL
+            ? 'تعذر الوصول إلى خدمة التحقق من الدخول على الخادم. يرجى إعادة المحاولة.'
+            : 'Authentication service is unavailable on this deployment. Please redeploy or try again.'
         );
       }
     } catch {

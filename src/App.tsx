@@ -65,24 +65,55 @@ export default function App() {
     } catch {
       // ignore
     }
+
+    let isMounted = true;
+    fetch('/api/admin/session', {
+      credentials: 'include',
+      headers: { 'X-Requested-With': 'CoachEngyAdmin' },
+    })
+      .then(async (res) => {
+        if (!res.ok) return null;
+        return res.json().catch(() => null);
+      })
+      .then((data) => {
+        if (isMounted && data?.authenticated) {
+          setIsAdminAuthenticated(true);
+        }
+      })
+      .catch(() => {
+        // ignore background check failure
+      });
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const handleOpenAdminSettings = async () => {
-    if (isAdminAuthenticated && adminToken) {
-      try {
-        const res = await fetch('/api/admin/session', {
-          headers: { Authorization: `Bearer ${adminToken}` },
-        });
-        if (res.ok) {
+    try {
+      const headers: Record<string, string> = {
+        'X-Requested-With': 'CoachEngyAdmin',
+      };
+      if (adminToken) {
+        headers.Authorization = `Bearer ${adminToken}`;
+      }
+      const res = await fetch('/api/admin/session', {
+        credentials: 'include',
+        headers,
+      });
+      if (res.ok) {
+        const data = await res.json().catch(() => null);
+        if (data?.authenticated) {
+          setIsAdminAuthenticated(true);
           setIsDashboardOpen(true);
           return;
         }
-      } catch {
-        // fall through to re-login
       }
-      setAdminToken(null);
-      setIsAdminAuthenticated(false);
+    } catch {
+      // fall through to login modal
     }
+    setAdminToken(null);
+    setIsAdminAuthenticated(false);
     setIsAdminLoginOpen(true);
   };
 
@@ -98,15 +129,20 @@ export default function App() {
     setAdminToken(null);
     setIsAdminAuthenticated(false);
     setIsDashboardOpen(false);
-    if (tokenToRevoke) {
-      try {
-        await fetch('/api/admin/logout', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${tokenToRevoke}` },
-        });
-      } catch {
-        // ignore
+    try {
+      const headers: Record<string, string> = {
+        'X-Requested-With': 'CoachEngyAdmin',
+      };
+      if (tokenToRevoke) {
+        headers.Authorization = `Bearer ${tokenToRevoke}`;
       }
+      await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'include',
+        headers,
+      });
+    } catch {
+      // ignore
     }
   };
 
@@ -181,7 +217,7 @@ export default function App() {
       />
 
       {/* ADMIN CMS DASHBOARD MODAL (strictly protected behind verified server session) */}
-      {isAdminAuthenticated && adminToken && (
+      {isAdminAuthenticated && (
         <AdminDashboard
           isOpen={isDashboardOpen}
           onClose={() => setIsDashboardOpen(false)}
