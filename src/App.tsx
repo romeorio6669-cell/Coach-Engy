@@ -44,13 +44,6 @@ export default function App() {
     importConfigJSON,
   } = useSiteConfig();
 
-  const {
-    customers,
-    addCustomer,
-    updateCustomerStatus,
-    deleteCustomer,
-  } = useCustomers();
-
   const [adminToken, setAdminToken] = useState<string | null>(null);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(false);
   const [isAdminLoginOpen, setIsAdminLoginOpen] = useState(false);
@@ -58,6 +51,13 @@ export default function App() {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [selectedPlanId, setSelectedPlanId] = useState<string | undefined>(undefined);
   const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | 'support' | null>(null);
+
+  const {
+    customers,
+    addCustomer,
+    updateCustomerStatus,
+    deleteCustomer,
+  } = useCustomers(isAdminAuthenticated);
 
   useEffect(() => {
     try {

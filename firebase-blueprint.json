@@ -11,11 +11,15 @@
         },
         "about": {
           "type": "object",
-          "description": "About Coach Engy section, bio, credentials, badges, stats"
+          "description": "About Coach section, bio, credentials, badges, stats"
         },
         "subscription": {
           "type": "object",
           "description": "Reels and video workouts section, videos, titles"
+        },
+        "calculator": {
+          "type": "object",
+          "description": "Calorie calculator section headings and CTA"
         },
         "plans": {
           "type": "object",
@@ -24,6 +28,10 @@
         "paymentInfo": {
           "type": "object",
           "description": "Payment and transfer methods, bank details, InstaPay, Vodafone Cash, currency conversion"
+        },
+        "transformations": {
+          "type": "object",
+          "description": "Client transformation stories, before/after photos, results"
         },
         "choices": {
           "type": "object",
@@ -36,8 +44,18 @@
         "footer": {
           "type": "object",
           "description": "Footer links, copyright, and brand settings"
+        },
+        "_lastUpdated": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "ISO timestamp of last configuration update"
+        },
+        "_timestamp": {
+          "type": "number",
+          "description": "Epoch millisecond timestamp of last configuration update"
         }
-      }
+      },
+      "required": ["hero", "about", "plans", "transformations", "contact", "footer"]
     },
     "CustomerRegistration": {
       "title": "Customer Registration",
@@ -46,59 +64,99 @@
       "properties": {
         "id": {
           "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
           "description": "Unique registration ID"
         },
         "name": {
           "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
           "description": "Customer full name"
-        },
-        "phone": {
-          "type": "string",
-          "description": "Local phone number"
-        },
-        "countryName": {
-          "type": "string",
-          "description": "Selected country name"
         },
         "countryCode": {
           "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
           "description": "Country ISO code"
         },
         "countryDialCode": {
           "type": "string",
+          "minLength": 1,
+          "maxLength": 10,
           "description": "Country dial code"
+        },
+        "countryName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Selected country name"
+        },
+        "rawPhoneNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "description": "Local phone number"
         },
         "fullInternationalPhone": {
           "type": "string",
+          "minLength": 5,
+          "maxLength": 30,
           "description": "Full E.164 phone with dial code"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Customer email address"
         },
         "selectedPlanId": {
           "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
           "description": "Selected plan identifier"
         },
         "selectedPlanName": {
           "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
           "description": "Plan title"
         },
-        "selectedDurationMonths": {
-          "type": "number",
-          "description": "Commitment duration in months"
-        },
-        "calculatedPrice": {
-          "type": "number",
-          "description": "Final calculated price"
-        },
-        "currencySymbol": {
+        "selectedPlanDuration": {
           "type": "string",
-          "description": "Currency symbol"
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Selected plan duration label"
+        },
+        "selectedPlanPrice": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "description": "Formatted plan price"
+        },
+        "fitnessGoal": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Customer fitness goal"
+        },
+        "trainingExperience": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Customer training experience level"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Optional registration notes"
         },
         "status": {
           "type": "string",
           "description": "Order processing status",
-          "enum": ["new", "confirmed", "active", "contacted", "completed", "cancelled"]
+          "enum": ["new", "contacted", "confirmed", "active", "completed", "cancelled"]
         },
         "createdAt": {
           "type": "string",
+          "maxLength": 64,
           "description": "ISO timestamp string"
         },
         "createdAtTimestamp": {
@@ -106,7 +164,22 @@
           "description": "Epoch millisecond timestamp"
         }
       },
-      "required": ["name", "fullInternationalPhone"]
+      "required": [
+        "id",
+        "name",
+        "countryCode",
+        "countryDialCode",
+        "countryName",
+        "rawPhoneNumber",
+        "fullInternationalPhone",
+        "selectedPlanId",
+        "selectedPlanName",
+        "selectedPlanDuration",
+        "selectedPlanPrice",
+        "status",
+        "createdAt",
+        "createdAtTimestamp"
+      ]
     }
   },
   "firestore": {

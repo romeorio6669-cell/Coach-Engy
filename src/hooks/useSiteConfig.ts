@@ -6,7 +6,7 @@ import {
   onSnapshot,
   serverTimestamp,
 } from 'firebase/firestore';
-import { db } from '../lib/firebase';
+import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import { SiteConfig } from '../types/fitness';
 import { DEFAULT_SITE_CONFIG } from '../data/initialData';
 import { normalizePlan } from '../lib/planPricing';
@@ -94,8 +94,6 @@ function mergeWithDefaults(rawInput: any): SiteConfig {
   const isLegacySocialWa = !rawSocialWa || rawSocialWa.includes('201000000000');
 
   const merged: SiteConfig = {
-    ...DEFAULT_SITE_CONFIG,
-    ...data,
     hero: {
       ...DEFAULT_SITE_CONFIG.hero,
       ...(data.hero || {}),
@@ -263,6 +261,9 @@ export function useSiteConfig() {
       console.error('CRITICAL: Error saving site config to Firestore database:', err);
       setSyncStatus('error');
       setSyncError(err?.message || 'فشل الحفظ في قاعدة البيانات');
+      if (err?.code === 'permission-denied') {
+        handleFirestoreError(err, OperationType.WRITE, `${COLLECTION_NAME}/${DOC_ID}`);
+      }
       return { success: false, error: err?.message || 'Database save failed' };
     } finally {
       isSavingRef.current = false;
@@ -332,11 +333,14 @@ export function useSiteConfig() {
           setLoading(false);
         }
       },
-      (error) => {
+      (error: any) => {
         console.error('Firestore site_config real-time listener error:', error);
         setSyncStatus('error');
         setSyncError(error?.message || 'فشل الاتصال بقاعدة البيانات');
         setLoading(false);
+        if (error?.code === 'permission-denied') {
+          handleFirestoreError(error, OperationType.GET, `${COLLECTION_NAME}/${DOC_ID}`);
+        }
       }
     );
 
