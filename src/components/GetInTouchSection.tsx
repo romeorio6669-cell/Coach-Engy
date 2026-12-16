@@ -7,7 +7,7 @@ interface GetInTouchSectionProps {
   data: GetInTouchData;
 }
 
-const OFFICIAL_WA_PHONE = '201062894527';
+const OFFICIAL_WA_PHONE = '201028816945';
 
 export const GetInTouchSection: React.FC<GetInTouchSectionProps> = ({ data }) => {
   const { t, isRTL } = useLanguage();
@@ -26,7 +26,7 @@ export const GetInTouchSection: React.FC<GetInTouchSectionProps> = ({ data }) =>
     e.preventDefault();
     if (!formData.name.trim()) return;
 
-    const rawPhone = (data.whatsappNumber || '+201062894527').replace(/[^0-9]/g, '');
+    const rawPhone = (data.whatsappNumber || '+201028816945').replace(/[^0-9]/g, '');
     const cleanPhone = rawPhone && rawPhone !== '201000000000' ? rawPhone : OFFICIAL_WA_PHONE;
     const textMsg = encodeURIComponent(
       `Hello Coach Engy! My name is ${formData.name}. I'm interested in fitness coaching for: ${formData.goal}. Contact: ${formData.phone || formData.email}. Note: ${formData.message}`
@@ -143,7 +143,11 @@ export const GetInTouchSection: React.FC<GetInTouchSectionProps> = ({ data }) =>
 
             {/* WhatsApp Direct Chat */}
             <a
-              href={`https://wa.me/${OFFICIAL_WA_PHONE}`}
+              href={
+                data.socials?.whatsapp && !data.socials.whatsapp.includes('201000000000')
+                  ? data.socials.whatsapp
+                  : `https://wa.me/${OFFICIAL_WA_PHONE}`
+              }
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#BE185D] hover:bg-[#9D174D] active:scale-95 hover:-translate-y-0.5 text-white border border-white/20 transition-all duration-200 font-heading font-black text-base tracking-wider uppercase shadow-[0_0_22px_rgba(190,24,93,0.5)]"

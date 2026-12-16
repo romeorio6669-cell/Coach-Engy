@@ -285,7 +285,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
     >
       <a
         ref={waAnchorRef}
-        href="https://wa.me/201062894527"
+        href="https://wa.me/201028816945"
         target="_blank"
         rel="noopener noreferrer"
         className="hidden"
@@ -2747,7 +2747,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                     value={config.contact.whatsappNumber}
                     onChange={(e) => updateContact({ whatsappNumber: e.target.value })}
                     className="w-full bg-black border-2 border-[#BE185D] rounded-lg px-3 py-2 text-sm text-white focus:outline-none font-mono"
-                    placeholder="+201062894527"
+                    placeholder="+201028816945"
                   />
                 </div>
 

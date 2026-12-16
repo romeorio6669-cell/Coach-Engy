@@ -520,7 +520,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       nameLabel: 'الاسم بالكامل *',
       namePlaceholder: 'مثال: المتدرب (الاسم الأول والأخير)',
       phoneLabel: 'رقم الهاتف / واتساب *',
-      phonePlaceholder: '+20 106 289 4527',
+      phonePlaceholder: '+20 102 881 6945',
       goalLabel: 'هدفك الأساسي من التدريب',
       goals: [
         'حرق الدهون ونحت الجسم',
@@ -926,7 +926,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       nameLabel: 'Your Full Name *',
       namePlaceholder: 'e.g. Alex Morgan',
       phoneLabel: 'Phone / WhatsApp *',
-      phonePlaceholder: '+20 106 289 4527',
+      phonePlaceholder: '+20 102 881 6945',
       goalLabel: 'Primary Transformation Goal',
       goals: [
         'Fat Loss & Muscle Toning',

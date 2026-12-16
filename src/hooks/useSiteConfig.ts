@@ -13,7 +13,7 @@ import { normalizePlan } from '../lib/planPricing';
 
 const COLLECTION_NAME = 'site_config';
 const DOC_ID = 'main';
-const LOCAL_CACHE_KEY = 'coach_engy_fitness_config_v5';
+const LOCAL_CACHE_KEY = 'coach_engy_fitness_config_v6';
 
 // Helper to recursively remove undefined values which are rejected by Firestore
 function sanitizeForFirestore(obj: any): any {
@@ -181,12 +181,15 @@ function mergeWithDefaults(rawInput: any): SiteConfig {
     contact: {
       ...DEFAULT_SITE_CONFIG.contact,
       ...(data.contact || {}),
-      whatsappNumber: isLegacyWa ? '+201062894527' : data.contact.whatsappNumber,
-      phone: (!data.contact?.phone || data.contact.phone.includes('100 000 0000')) ? '+20 106 289 4527' : data.contact.phone,
+      whatsappNumber: isLegacyWa ? '+201028816945' : data.contact.whatsappNumber,
+      phone:
+        !data.contact?.phone || data.contact.phone.includes('100 000 0000')
+          ? '+20 102 881 6945'
+          : data.contact.phone,
       socials: {
         ...DEFAULT_SITE_CONFIG.contact.socials,
         ...(data.contact?.socials || {}),
-        whatsapp: isLegacySocialWa ? 'https://wa.me/201062894527' : data.contact.socials.whatsapp,
+        whatsapp: isLegacySocialWa ? 'https://wa.me/201028816945' : data.contact.socials.whatsapp,
       },
     },
     footer: {

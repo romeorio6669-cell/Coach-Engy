@@ -14,7 +14,7 @@ interface PlanCheckoutModalProps {
   onSaveCustomer: (customerData: Omit<CustomerRegistration, 'id' | 'createdAt' | 'createdAtTimestamp' | 'status'>) => Promise<{ success: boolean; id?: string; error?: string }>;
 }
 
-const OFFICIAL_WA_PHONE = '201062894527';
+const OFFICIAL_WA_PHONE = '201028816945';
 
 export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
   isOpen,
@@ -101,7 +101,7 @@ export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
     const priceDisplay = activeDuration?.formattedSellingPrice || currentPlan.price;
     const discountInfo = activeDuration?.hasDiscount ? ` (${activeDuration.discountBadge})` : '';
 
-    // 1. Prepare Coach Engy's WhatsApp link (+201062894527) with customer name & selected package
+    // 1. Prepare Coach Engy's WhatsApp link (+201028816945) with customer name & selected package
     const rawConfiguredPhone = (config.contact.whatsappNumber || '').replace(/[^0-9]/g, '');
     const coachPhone =
       rawConfiguredPhone && rawConfiguredPhone !== '201000000000'
@@ -428,7 +428,7 @@ export const PlanCheckoutModal: React.FC<PlanCheckoutModalProps> = ({
                       <input
                         type="tel"
                         required
-                        placeholder="106 289 4527"
+                        placeholder="102 881 6945"
                         value={phoneNumber}
                         onChange={(e) => setPhoneNumber(e.target.value)}
                         className="w-full bg-black border border-neutral-700 rounded-lg px-3.5 py-2.5 text-sm text-white focus:border-[#EC4899] focus:outline-none"
