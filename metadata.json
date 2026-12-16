@@ -1,0 +1,8 @@
+{
+  "name": "Coach Engy",
+  "description": "مع كوتش إنجي، رحلتك نحو تحقيق أهدافك تبدأ بخطوة!\nنسعد بتواصلك معنا، ونسعد بمساعدتك لاكتشاف قدراتك، وتحديد أهدافك، والوصول إليها بثقة وشغف. لأن نجاحك هو هدفنا!",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
